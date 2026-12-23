@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atur Belokan FR Legends</title><meta name="claude:search" content="Halaman slider untuk memilih kekuatan belokan FR Legends lalu mengunduh patch zip.">
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:420px;margin:auto;padding:20px}input,button{width:100%;margin:16px 0}button{padding:14px;font:inherit}</style>
+<h2>Kekuatan belokan: <span id=v>50</span>%</h2><input id=s type=range min=0 max=100 value=50>
+<p>0% = asli, 50% = ringan, 85% = kuat. Di atas 85% masih eksperimen.</p><p id=m role=status></p><label>Pilih file APK FR Legends<input id=apk type=file></label><button id=b>Unduh patch (.zip)</button>
+<script>const F={"642a20efdd400f7409df16cf5286978b":[[1052,0.0],[1056,-0.001537779113277793],[1076,0.9251354932785034],[1080,-0.001537779113277793],[1084,-0.0007035757298581302],[1104,0.8533576130867004],[1108,-0.0007035757298581302],[1112,-0.0007035757298581302],[3736,0.0],[3740,-0.0007536149933002889],[3760,0.9427090883255005],[3764,-0.0007536149933002889],[3768,-0.0007536149933002889],[4280,0.0],[4284,0.0],[4308,0.0],[4312,-0.013418841175734997],[4332,1.4837284088134766],[4336,-0.013418841175734997],[4340,-0.010929951444268227],[4360,1.3943543434143066],[4364,-0.010929951444268227],[4368,-0.0005783091182820499],[4388,1.3882935047149658],[4392,-0.0005783091182820499],[4396,-0.00038443549419753253],[4416,1.3806781768798828],[4420,-0.00038443549419753253],[4424,-0.00038443549419753253]],"c3878dce437c84f6694749e5b83bcd1c":[[1060,0.0],[1064,-0.001537779113277793],[1084,0.9251354932785034],[1088,-0.001537779113277793],[1092,-0.0007035757298581302],[1112,0.8533576130867004],[1116,-0.0007035757298581302],[1120,-0.0007035757298581302],[3688,0.0],[3692,-0.0007536149933002889],[3712,0.9427090883255005],[3716,-0.0007536149933002889],[3720,-0.0007536149933002889],[4232,0.0],[4236,0.0],[4260,0.0],[4264,-0.013418841175734997],[4284,1.4837284088134766],[4288,-0.013418841175734997],[4292,-0.010929951444268227],[4312,1.3943543434143066],[4316,-0.010929951444268227],[4320,-0.0005783091182820499],[4340,1.3882935047149658],[4344,-0.0005783091182820499],[4348,-0.00038443549419753253],[4368,1.3806781768798828],[4372,-0.00038443549419753253],[4376,-0.00038443549419753253]],"ef2e508d7b54a4700a40ed38c5e17d1d":[[1044,0.0],[1048,-0.001537779113277793],[1068,0.9251354932785034],[1072,-0.001537779113277793],[1076,-0.0007035757298581302],[1096,0.8533576130867004],[1100,-0.0007035757298581302],[1104,-0.0007035757298581302],[3756,0.0],[3760,-0.0018228229600936174],[3780,1.515265941619873],[3784,-0.0018228229600936174],[3788,-0.004613942001014948],[3808,1.4089571237564087],[3812,-0.004613942001014948],[3816,-0.0007300996221601963],[3836,1.338215947151184],[3840,-0.0007300996221601963],[3844,-0.0007300996221601963],[4356,0.0],[4360,-1.9514951418386772e-05],[4380,1.5698018074035645],[4384,-1.9514951418386772e-05],[4388,-0.021398603916168213],[4408,1.4662095308303833],[4412,-0.021398603916168213],[4416,-0.0028177774511277676],[4436,1.395974040031433],[4440,-0.0028177774511277676],[4444,-0.00044675375102087855],[4464,1.3870525360107422],[4468,-0.00044675375102087855],[4472,-0.00044675375102087855]],"f7cf67a509abc4853a4d529cc643a018":[[1052,0.0],[1056,-0.0015478472923859954],[1076,0.9243801832199097],[1080,-0.0015478472923859954],[1084,-0.0006973426789045334],[1104,0.8533576130867004],[1108,-0.0006973426789045334],[1112,-0.0006973426789045334],[3792,0.0],[3796,-0.0007536149933002889],[3816,0.9427090883255005],[3820,-0.0007536149933002889],[3824,-0.0007536149933002889]]};
+s.oninput=()=>v.textContent=s.value;
+const T=[...Array(256)].map((_,n)=>{for(let i=0;i<8;i++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=d=>{let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);return ~c>>>0};
+const rec=(n,l)=>{const a=new Uint8Array(n),w=new DataView(a.buffer);for(const[o,x,z]of l)z==2?w.setUint16(o,x,true):w.setUint32(o,x,true);return a};
+async function read(file){
+const view=async(a,z)=>new DataView(await file.slice(a,z).arrayBuffer());
+const tail=Math.max(0,file.size-65557),t=await view(tail,file.size);let e=t.byteLength-22;
+while(e>=0&&t.getUint32(e,true)!=0x06054b50)e--;
+if(e<0)throw Error('Bukan file APK.');
+const start=t.getUint32(e+16,true),c=await view(start,start+t.getUint32(e+12,true)),got={};
+for(let p=0;p<c.byteLength;){const nl=c.getUint16(p+28,true),name=new TextDecoder().decode(new Uint8Array(c.buffer,p+46,nl)),n=name.replace('assets/bin/Data/','');
+if(name!=n&&F[n]){const lo=c.getUint32(p+42,true),l=await view(lo,lo+30),ds=lo+30+l.getUint16(26,true)+l.getUint16(28,true);
+let part=file.slice(ds,ds+c.getUint32(p+20,true));
+if(c.getUint16(p+10,true))part=await new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+got[n]=new Uint8Array(await part.arrayBuffer())}
+p+=46+nl+c.getUint16(p+30,true)+c.getUint16(p+32,true)}
+if(Object.keys(got).length!=Object.keys(F).length)throw Error('File fisika tidak ditemukan. Versi APK mungkin berbeda.');
+return got}
+b.onclick=async()=>{let got;m.textContent='';
+try{if(!apk.files[0])throw Error('Pilih APK dulu.');got=await read(apk.files[0])}catch(x){m.textContent=x.message;return}
+const t=s.value/85,out=[],cen=[];let off=0;
+for(const[n,f]of Object.entries(F)){const d=got[n].slice(),w=new DataView(d.buffer);
+for(const[i,k]of f){const a=w.getFloat32(i,true);w.setFloat32(i,a+(k-a)*t,true)}
+const nm=new TextEncoder().encode('assets/bin/Data/'+n),c=crc(d),len=d.length;
+out.push(rec(30,[[0,0x04034b50],[4,20,2],[12,33,2],[14,c],[18,len],[22,len],[26,nm.length,2]]),nm,d);
+cen.push(rec(46,[[0,0x02014b50],[4,20,2],[6,20,2],[14,33,2],[16,c],[20,len],[24,len],[28,nm.length,2],[42,off]]),nm);
+off+=30+nm.length+len}
+const size=cen.reduce((a,x)=>a+x.length,0),num=cen.length/2;
+const end=rec(22,[[0,0x06054b50],[8,num,2],[10,num,2],[12,size],[16,off]]);
+const blob=new Blob([...out,...cen,end],{type:'application/zip'}),name='steering_'+s.value+'.zip';
+const save=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+if(!globalThis.claude)return save();
+claude.use('downloads').then(x=>x?x.save({filename:name,data:blob}):Promise.reject()).catch(()=>{m.textContent='Unduhan batal atau tidak tersedia. Coba lagi.'})};
+</script>
